@@ -1,4 +1,13 @@
-package PACKAGE_NAME;
+public class TempSensorDecorator extends DecoratorDevice{
 
-public class TempSensorDecorator {
+    public TempSensorDecorator(Device decoratedDevice) {
+        super(decoratedDevice);
+
+    }
+
+    @Override
+    public void operate() {
+        super.operate();
+        System.out.println("Temperature sensor enabled.");
+    }
 }

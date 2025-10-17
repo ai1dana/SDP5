@@ -1,4 +1,11 @@
-package PACKAGE_NAME;
+public interface Device {
+    void operate(); //вкл,выкл
+    String getStatus(); //получить статус устр
 
-public class Device {
+    void setTimer(int time); //for settinr time
+    void setParametr(String parametr, String value); // наприимер яркость для освящ или темп для термостака
+
+    String getDetailedStatus(); // состояние устр щяс
+    void getscheduleOperation(String operation, String time); // например вкл муз по расписан
+
 }

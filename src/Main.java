@@ -1,15 +1,29 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+public class Main {
+    public static void main (String[] args) {
+
+      Device motionSensor = new MotionSensor();
+      Device smartLock = new SmartLock();
+      Device smartdoor = new SmartDoor();
+      Device smartSocket = new SmartSocket();
+      Device light = new Light();
+      Device securityCamera = new SecurityCamera();
+      Device securitySystem = new SecuritySystem();
+      Device thermostat =  new Thermostat();
+
+
+
+      light = new VoiceControlDecorator(light);
+      light = new RemoteAccessDecorator(light);
+      securitySystem = new RemoteAccessDecorator(securitySystem);
+      light = new BulbChangeDecorator(light);
+
+
+      SmartHomeFacade facade = new SmartHomeFacade(motionSensor, smartLock, smartdoor, smartSocket, light, thermostat, securitySystem, securityCamera);
+
+
+      facade.activateAwayMode();
+      facade.activateSecurityMode();
+
     }
 }
